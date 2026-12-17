@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<!--
+  ================================================================
+  index.html — the STRUCTURE of the page.
+  ================================================================
+  Think of this file as the skeleton. It lists every piece of text,
+  button and box that can appear. It doesn't decide colours (that's
+  style.css) and it doesn't make anything happen (that's game.js).
+
+  The game has 4 "screens". They are all in this file, one after the
+  other. game.js shows one at a time and hides the rest by adding or
+  removing the CSS class "hidden".
+
+  Each element that game.js needs to find has an id="..." — like a
+  name tag. If you rename an id here, you must rename it in game.js too.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- This line makes the page fit phone screens properly. Keep it. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The text in the browser tab. game.js replaces it with GAME_TITLE. -->
+  <title>This Week Online</title>
+  <!-- Connect the look (style.css) to this page. -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+
+    <!-- ===================== SCREEN 1: START ===================== -->
+    <section id="screen-start" class="screen">
+      <!-- The title text is set from GAME_TITLE in game.js (one place to change it). -->
+      <h1 id="game-title" class="title">This Week Online</h1>
+
+      <!-- Filled in from the "week" number in questions.json. -->
+      <p id="start-week" class="week">Loading…</p>
+
+      <!-- ✏️ LIKELY TO CHANGE: the one-line description under the title. -->
+      <p class="tagline">Seven questions about the internet this week. Beat the clock.</p>
+
+      <!-- Messages like "You've already played" or error messages appear here. -->
+      <p id="start-message" class="message"></p>
+
+      <!-- Disabled until the questions have loaded. -->
+      <button id="btn-play" class="btn btn-primary" disabled>Play</button>
+
+      <!-- Only shown if the browser blocked questions.json from loading
+           (this happens when you open index.html by double-clicking). -->
+      <div id="file-picker" class="file-picker hidden">
+        <p>
+          Your browser blocked the questions from loading. That's normal when you
+          open this page by double-clicking it. Pick your
+          <strong>questions.json</strong> file to carry on:
+        </p>
+        <input id="file-input" type="file" accept=".json,application/json">
+      </div>
+
+      <!-- Testing helper. Only visible when TESTING_MODE is true in game.js. -->
+      <button id="btn-reset" class="btn btn-small hidden">Reset this week (testing)</button>
+    </section>
+
+    <!-- ===================== SCREEN 2: QUESTIONS ===================== -->
+    <section id="screen-question" class="screen hidden">
+      <div class="topbar">
+        <span id="q-progress">Question 1 of 7</span>
+        <span id="q-timer" class="timer">15</span>
+      </div>
+      <!-- The shrinking timer bar. The inner div gets narrower each second. -->
+      <div class="timer-bar"><div id="timer-fill" class="timer-fill"></div></div>
+
+      <h2 id="q-text" class="question">Question goes here</h2>
+
+      <!-- game.js creates the 4 answer buttons inside this box. -->
+      <div id="answers" class="answers"></div>
+    </section>
+
+    <!-- ===================== SCREEN 3: RESULTS ===================== -->
+    <section id="screen-results" class="screen hidden">
+      <p class="label">Your score</p>
+      <p id="r-score" class="score">0/7</p>
+      <p id="r-rank" class="rank">Rank title</p>
+
+      <!-- game.js fills this with an explanation for each wrong answer. -->
+      <div id="r-wrong" class="wrong-list"></div>
+
+      <button id="btn-to-share" class="btn btn-primary">Share my result</button>
+    </section>
+
+    <!-- ===================== SCREEN 4: SHARE ===================== -->
+    <section id="screen-share" class="screen hidden">
+      <h2 class="share-heading">Share your result</h2>
+
+      <!-- The emoji result text appears here. <pre> keeps line breaks. -->
+      <pre id="share-text" class="share-box"></pre>
+
+      <button id="btn-copy" class="btn btn-primary">Copy</button>
+      <p id="copy-status" class="message"></p>
+
+      <button id="btn-back" class="btn btn-secondary">Back to results</button>
+      <p class="footer-note">New questions every week.</p>
+    </section>
+
+  </main>
+
+  <!-- Load the game logic last, once everything above exists. -->
+  <script src="game.js"></script>
+</body>
+</html>

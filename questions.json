@@ -1,0 +1,47 @@
+{
+  "week": 1,
+  "questions": [
+    {
+      "question": "Who is the biggest flop?",
+      "answers": ["Gracie Abrams", "Stella Lefty", "Benson Boone", "Sombr"],
+      "correct": 1,
+      "explain": "Stella Thefty"
+    },
+    {
+      "question": "What time of your life should you be in?",
+      "answers": ["Uninspired", "Showgirl", "Chinese", "I'm just a girl"],
+      "correct": 2,
+      "explain": "The infamous meme of \"you met me in a very Chinese time of my life\"."
+    },
+    {
+      "question": "Worst ___ in America",
+      "answers": ["Girl", "Boy", "Khia", "Climate"],
+      "correct": 0,
+      "explain": "Worst girl in America is a Slayyyter."
+    },
+    {
+      "question": "Who is the worst person?",
+      "answers": ["Kanye West", "Azealia Banks", "Nicki Minaj", "Diddy"],
+      "correct": 3,
+      "explain": "Doesn't need to be explained!"
+    },
+    {
+      "question": "Is he ___ though?",
+      "answers": ["wrong that I want to get right with you?", "Trade", "Leng", "bombaclaat"],
+      "correct": 2,
+      "explain": "This is the British meme \"Is he leng though\"."
+    },
+    {
+      "question": "What do you call DL trade Houthi?",
+      "answers": ["Sam", "Lovell", "Donald Trump", "Houthi Frootie"],
+      "correct": 3,
+      "explain": "This is a play on Katseye's Hootie Frootie."
+    },
+    {
+      "question": "The fictional 'Reply Guy Olympics' gave gold medals for what?",
+      "answers": ["Longest thread", "Fastest 'well actually'", "Most emoji", "Best typo"],
+      "correct": 1,
+      "explain": "🤓☝️"
+    }
+  ]
+}

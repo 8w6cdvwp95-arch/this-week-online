@@ -1,0 +1,330 @@
+/* ================================================================
+   style.css — the LOOK of the page.
+   ================================================================
+   Each block below says "find these elements, and make them look
+   like this". For example:
+
+       .btn { padding: 14px; }
+
+   means "every element with class="btn" gets 14px of padding".
+   A dot (.) means a class name. A hash (#) would mean an id.
+
+   The page is "mobile-first": it's designed for a phone, then
+   stretches a little on bigger screens (see the bottom of the file).
+   ================================================================ */
+
+
+/* ================================================================
+   ✏️ LIKELY TO CHANGE: COLOURS AND FONT
+   ================================================================
+   These are "variables": named values used all over this file.
+   Change a colour here and it changes everywhere it's used.
+   Colours are written as hex codes: # followed by 6 characters.
+   Search "colour picker" online to find codes you like.
+   ================================================================ */
+:root {
+  --main: #66C6BA;        /* Main colour: Play/Copy buttons, title, timer bar */
+  --main-text: #12111c;   /* Text colour ON TOP OF the main colour */
+  --bg: #12111c;          /* Page background */
+  --card: #1f1d2e;        /* Background of boxes and answer buttons */
+  --text: #f4f3fa;        /* Normal text */
+  --muted: #a3a0b8;       /* Quieter, secondary text */
+  --correct: #22c55e;     /* Green for a right answer */
+  --wrong: #ef4444;       /* Red for a wrong answer / low time */
+  --radius: 14px;         /* How rounded the corners are (0px = square) */
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+
+/* ---------- Page basics ---------- */
+
+/* Make widths include padding, so sizes are easier to predict. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.45;
+}
+
+/* The column everything sits in. Max width keeps it phone-sized on desktop. */
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 24px 18px 40px;
+  min-height: 100vh;
+}
+
+/* Any element with class "hidden" disappears. game.js uses this to
+   switch screens. */
+.hidden {
+  display: none !important;
+}
+
+/* Each screen stacks its contents in a column with gaps between. */
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+
+/* ---------- Start screen ---------- */
+
+#screen-start {
+  text-align: center;
+  padding-top: 12vh;   /* push the start screen down a little */
+}
+
+.title {
+  font-size: 2.4rem;
+  line-height: 1.1;
+  margin: 0;
+  color: var(--main);
+}
+
+.week {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tagline {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+}
+
+/* Status / info text. Turns red when it's an error. */
+.message {
+  margin: 0;
+  min-height: 1.2em;
+  color: var(--muted);
+}
+.message.error {
+  color: var(--wrong);
+  white-space: pre-line;   /* keep line breaks in error messages */
+  text-align: left;
+}
+
+/* The box asking you to pick questions.json. */
+.file-picker {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 16px;
+  text-align: left;
+  font-size: 0.95rem;
+}
+.file-picker p {
+  margin-top: 0;
+}
+
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 16px;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  width: 100%;
+}
+
+/* The big main-colour buttons: Play, Share, Copy. */
+.btn-primary {
+  background: var(--main);
+  color: var(--main-text);
+}
+
+/* The quieter outline button: Back to results. */
+.btn-secondary {
+  background: transparent;
+  color: var(--text);
+  border: 2px solid var(--card);
+}
+
+/* The small testing button. */
+.btn-small {
+  font-size: 0.85rem;
+  font-weight: 400;
+  padding: 8px;
+  background: transparent;
+  color: var(--muted);
+  text-decoration: underline;
+}
+
+/* Greyed-out look for a button that can't be pressed yet. */
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+
+/* ---------- Question screen ---------- */
+
+.topbar {
+  display: flex;
+  justify-content: space-between;  /* progress on the left, timer on the right */
+  align-items: center;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.timer {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+/* game.js adds "low" to the timer when 5 seconds or fewer are left. */
+.timer.low {
+  color: var(--wrong);
+}
+
+/* The grey track of the timer bar... */
+.timer-bar {
+  height: 8px;
+  background: var(--card);
+  border-radius: 99px;
+  overflow: hidden;
+}
+/* ...and the coloured part that shrinks. */
+.timer-fill {
+  height: 100%;
+  width: 100%;
+  background: var(--main);
+  transition: width 1s linear;   /* slide smoothly instead of jumping */
+}
+
+.question {
+  font-size: 1.35rem;
+  margin: 10px 0 6px;
+}
+
+.answers {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* One answer button. */
+.answer {
+  font: inherit;
+  font-size: 1.05rem;
+  text-align: left;
+  padding: 16px;
+  background: var(--card);
+  color: var(--text);
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.answer:disabled {
+  cursor: default;
+}
+
+/* The instant feedback colours, added by game.js after you answer. */
+.answer.correct {
+  background: var(--correct);
+  color: #ffffff;
+}
+.answer.wrong {
+  background: var(--wrong);
+  color: #ffffff;
+}
+
+
+/* ---------- Results screen ---------- */
+
+#screen-results {
+  text-align: center;
+}
+
+.label {
+  margin: 20px 0 0;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+}
+
+.score {
+  font-size: 4rem;
+  font-weight: 800;
+  margin: 0;
+  line-height: 1;
+}
+
+.rank {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 10px;
+  color: var(--main);
+}
+
+.wrong-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+
+/* One "you got this wrong" explanation box. */
+.wrong-item {
+  background: var(--card);
+  border-left: 5px solid var(--wrong);
+  border-radius: var(--radius);
+  padding: 14px;
+}
+.wrong-item p {
+  margin: 4px 0;
+}
+.wrong-item .wrong-answer {
+  color: var(--correct);
+  font-weight: 700;
+}
+
+
+/* ---------- Share screen ---------- */
+
+.share-heading {
+  margin: 20px 0 0;
+  text-align: center;
+}
+
+/* The box showing the emoji text. */
+.share-box {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 18px;
+  font-family: var(--font);
+  font-size: 1.15rem;
+  white-space: pre-wrap;   /* keep the line breaks from game.js */
+  text-align: center;
+  margin: 0;
+}
+
+.footer-note {
+  text-align: center;
+  color: var(--muted);
+}
+
+
+/* ---------- Bigger screens ---------- */
+/* Everything above is for phones. On wider screens, add a bit more space. */
+@media (min-width: 600px) {
+  .app {
+    padding-top: 48px;
+  }
+  .title {
+    font-size: 3rem;
+  }
+}
